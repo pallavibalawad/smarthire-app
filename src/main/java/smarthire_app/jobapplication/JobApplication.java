@@ -1,6 +1,8 @@
 package smarthire_app.jobapplication;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
 import java.util.Date;
@@ -18,15 +20,20 @@ public class JobApplication {
     private long id;
 
     @Column(nullable = false)
+    @NotBlank(message = "Company name is required")
     private String companyName;
 
+
     @Column(nullable = false)
+    @NotBlank(message = "Jobtitle is Required")
     private String jobTitle;
 
+    @NotNull(message = "Status is required")
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length =32)
     private ApplicationStatus status;
 
+    @NotNull(message = "Date applied is required")
     @Column(nullable = false)
     private Date dateApplied;
     private String notes;

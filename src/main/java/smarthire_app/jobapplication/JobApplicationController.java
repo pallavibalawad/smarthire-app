@@ -1,6 +1,7 @@
 package smarthire_app.jobapplication;
 
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -15,14 +16,20 @@ public class JobApplicationController {
     private final JobApplicationService service;
 
     @PostMapping
-    public ResponseEntity<JobApplication> create(@RequestBody JobApplication jobApplication){
+    public ResponseEntity<JobApplication> create( @Valid @RequestBody JobApplication jobApplication){
         JobApplication saved = service.create(jobApplication);
         return ResponseEntity.created(URI.create("/api/job-applications/" + saved.getId())).body(saved);
     }
 
+
     @GetMapping
-    public List<JobApplication> list() {
-      return service.findAll();
+    public List<JobApplication> list(
+            @RequestParam(required = false) String status,
+            @RequestParam(required = false) String companyName) {
+
+        if (status != null) return service.findByStatus(status);
+        if (companyName != null) return service.findByCompanyName(companyName);
+        return service.findAll();
     }
 
     @GetMapping("/{id}")
@@ -31,7 +38,7 @@ public class JobApplicationController {
     }
 
     @PutMapping("/{id}")
-    public JobApplication update(@PathVariable long id, @RequestBody JobApplication jobApplication){
+    public JobApplication update(@PathVariable long id, @Valid @RequestBody JobApplication jobApplication){
         return service.update(id, jobApplication);
     }
 
@@ -40,6 +47,7 @@ public class JobApplicationController {
         service.delete(id);
         return ResponseEntity.noContent().build();
     }
+
 
 
 

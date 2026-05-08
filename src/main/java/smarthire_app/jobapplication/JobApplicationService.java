@@ -4,7 +4,6 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.security.PrivateKey;
 import java.util.List;
 
 @Service
@@ -43,4 +42,15 @@ public class JobApplicationService {
     }
     repository.deleteById(id);
   }
+
+
+  public List<JobApplication> findByStatus(String status) {
+    ApplicationStatus appStatus = ApplicationStatus.valueOf(status.toUpperCase());
+    return repository.findByStatus(appStatus);
+  }
+
+  public List<JobApplication> findByCompanyName(String companyName){
+    return repository.findByCompanyName(companyName);
+  }
+
 }
