@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
+import smarthire_app.user.User;
 
 import java.util.Date;
 
@@ -37,5 +38,9 @@ public class JobApplication {
     @Column(nullable = false)
     private Date dateApplied;
     private String notes;
+
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
 
 }

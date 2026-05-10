@@ -1,5 +1,7 @@
-package smarthire_app.jobapplication;
+package smarthire_app.common;
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -29,5 +31,13 @@ public class GlobalExceptionHandler {
 
         ErrorResponse response = new ErrorResponse(404, ex.getMessage(), null);
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+    }
+
+    @Data
+    @AllArgsConstructor
+    public static class ErrorResponse {
+        private int status;
+        private String message;
+        private Map<String, String> errors;
     }
 }
